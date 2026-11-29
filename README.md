@@ -2,7 +2,11 @@
 
 Small, protocol-independent helpers shared by Cumulo applications.
 
-## 0.0.55 候选：使用者需要注意
+## 0.0.56 候选：使用者需要注意
+
+配套 Calcit / `@calcit/procs` 0.51.0 和正式 JS-FFI 0.2.27。公开 API、生命周期和存储协议保持；下游需在正式标签发布后统一依赖并重新生成 JS。既有本地 EDN 文件路径限制仍见 #48。
+
+## 0.0.55：使用者需要注意
 
 配套 Calcit / `@calcit/procs` 0.49.0 与正式 JS-FFI 0.2.27；已发布 0.0.53 仍配对 0.46.0 / JS-FFI 0.2.26。`page-online?` 已迁移为通过 `try-decode-map-as` 校验 `navigator.onLine` 布尔值，消除运行时 `bool?` 类型谓词；公开 API、生命周期和存储协议保持不变。下游需统一依赖并重新生成 JS，正式标签发布后再升级。
 
