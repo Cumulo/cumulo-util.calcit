@@ -19,7 +19,7 @@
           :code $ quote $ defn page-online? ()
             match
               try-decode-map-as
-                if (exists? js/navigator) js/navigator.onLine &unit
+                if (calcit.js/exists? js/navigator) js/navigator.onLine &unit
                 , 'Bool
               (:ok online) online
               (:err _) true
@@ -253,7 +253,7 @@
                   when
                     and (not= |. dir)
                       not $ node/file-exists? dir
-                    fs/mkdirSync dir $ to-js-data $ {} (:recursive true)
+                    fs/mkdirSync dir $ calcit.js/to-js-data $ {} (:recursive true)
                   do-write!
             , &unit
           :examples $ []
