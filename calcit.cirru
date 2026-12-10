@@ -17,12 +17,12 @@
         'page-online? $ %{} 'CodeEntry
           :doc "|Returns the browser online hint. It does not prove WebSocket or server health."
           :code $ quote $ defn page-online? ()
-            match
-              try-decode-map-as
-                if (calcit.js/exists? js/navigator) js/navigator.onLine &unit
-                , 'Bool
-              (:ok online) online
-              (:err _) true
+            if (calcit.js/exists? js/navigator)
+              match
+                try-decode-map-as js/navigator.onLine $ quote Bool
+                (:ok online) online
+                (:err _) true
+              , true
           :examples $ []
           :schema $ quote $ Fn (-> Bool) (:features :js-ffi)
         'page-visible? $ %{} 'CodeEntry
