@@ -27,7 +27,11 @@ try {
 
   writeFileSync(file, '{} (:count |bad) (:label |legacy)\n');
   assert.throws(() => merge_local_edn_with_$x_(base, file, noHandler, decode), { code: 'ERR_ASSERTION' });
-  assert.equal(c.option_$o_unwrap(c.get(merge_local_edn_$x_(base, file), t.label)), 'legacy');
+  const ednTag = name => c._PCT__$o__$o_(c.EdnValue, Symbol.for(':tag'), name);
+  const ednNum = value => c._PCT__$o__$o_(c.EdnValue, Symbol.for(':number'), value);
+  const ednBase = c._$n__$M_(ednTag('count'), ednNum(1));
+  const mergedEdn = merge_local_edn_$x_(ednBase, file, noHandler);
+  assert.equal(c.option_$o_unwrap(c.get(mergedEdn, ednTag('label'))).fields[0], 'legacy');
 } finally {
   rmSync(directory, { recursive: true, force: true });
 }

@@ -204,15 +204,19 @@
               when (handler .some?)
                 (handler .unwrap) found?
               if found?
-                merge x0 $ decode-map-as
-                  parse-cirru-edn $ node/read-text! filepath
-                  Map Dynamic Dynamic
+                merge x0 $ match
+                  edn:parse $ node/read-text! filepath
+                  (:ok parsed)
+                    match parsed
+                      (:map entries) entries
+                      _ $ raise "|Expected Cirru EDN map in local file"
+                  (:err msg) (raise msg)
                 , x0
           :examples $ []
-          :schema $ quote $ Fn (Map K V) String
+          :schema $ quote $ Fn (Map EdnValue EdnValue) String
             Option $ Fn Bool $ -> R
-            -> $ Map Dynamic Dynamic
-            :generics K V R
+            -> $ Map EdnValue EdnValue
+            :generics R
             :features :js-ffi
         'merge-local-edn-with! $ %{} 'CodeEntry
           :doc "|Merges a base Map with a local EDN file decoded by the caller. The decoder receives the file text only when it exists."

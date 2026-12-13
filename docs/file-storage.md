@@ -47,10 +47,11 @@ cumulo-util.file/merge-local-edn! base filepath
 ```
 
 The base retains its original identity when the file is missing. When present,
-the loaded value is decoded as a Map and overwrites matching keys in base.
-Keys and values remain explicitly open: this helper validates Map shape, not
-the application's business schema. Invalid Cirru EDN or non-Map data fails,
-without a fallback that silently discards persisted content. The callback runs
+the loaded value is decoded as a `Map EdnValue EdnValue` and overwrites matching
+keys in base. This helper validates the Cirru EDN Map shape rather than the
+application's business schema; callers that need concrete map types (such as
+`Map Tag Number`) should use `merge-local-edn-with!` with a custom decoder.
+Invalid Cirru EDN or non-Map data fails, without a fallback that silently discards persisted content. The callback runs
 once with the existence result before reading; its return value is ignored.
 
 Before a Calcit upgrade that changes nominal types or Option boundaries, validate data without writing it:
