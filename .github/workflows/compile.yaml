@@ -58,11 +58,11 @@ jobs:
           yarn test
           yarn build
 
-      - name: Check out released WS-EDN 0.3.6
+      - name: Check out released WS-EDN 0.3.19
         uses: actions/checkout@v7.0.1
         with:
           repository: mvc-works/ws-edn.calcit
-          ref: 0.3.6
+          ref: 0.3.19
           path: .calcit/ws-edn-consumer
           persist-credentials: false
 
