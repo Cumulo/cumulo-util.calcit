@@ -58,37 +58,35 @@ jobs:
           yarn test
           yarn build
 
-      # Temporarily disabled while bootstrapping Calcit 0.64.1: ws-edn.calcit 0.3.22 uses bare `nil` literals (E_NIL_LITERAL_FORBIDDEN).
-      # Re-enable pinned to ws-edn.calcit 0.3.23 immediately after tagging cumulo-util.calcit 0.0.70 and ws-edn.calcit 0.3.23.
-      # - name: Check out released WS-EDN 0.3.22
-      #   uses: actions/checkout@v7.0.1
-      #   with:
-      #     repository: mvc-works/ws-edn.calcit
-      #     ref: 0.3.22
-      #     path: .calcit/ws-edn-consumer
-      #     persist-credentials: false
-      #
-      # - name: Check WS-EDN source against this Util
-      #   working-directory: .calcit/ws-edn-consumer
-      #   run: |
-      #     set -euo pipefail
-      #     # Source compatibility fixture, not the consumer's original npm graph.
-      #     # Reuse the producer's verified host pair; keep both entry targets.
-      #     cp "$GITHUB_WORKSPACE/deps.cirru" "$GITHUB_WORKSPACE/package.json" "$GITHUB_WORKSPACE/yarn.lock" .
-      #     ln -s "$GITHUB_WORKSPACE/node_modules" node_modules
-      #     mkdir -p .calcit/modules
-      #     ln -s "$GITHUB_WORKSPACE/.calcit/modules/js-ffi" .calcit/modules/js-ffi
-      #     ln -s "$GITHUB_WORKSPACE" .calcit/modules/cumulo-util.calcit
-      #     # Check canonical type notation in the isolated consumer fixture.
-      #     calcit edit format
-      #     git add -- calcit.cirru
-      #     calcit --check-only --ns ws-edn.client --ns ws-edn.schema --ns ws-edn.util --ns ws-edn.app.page --summary-only --format json
-      #     calcit --entry server --check-only --ns ws-edn.server --ns ws-edn.schema --ns ws-edn.util --ns ws-edn.app.server --summary-only --format json
-      #     calcit fix --workflow strict --verify --format json | jq -e 'if .data.workflow.status == "passed" and .diagnostics == [] then true else ., false end'
-      #     calcit test --tag unit --require-match --summary-only --format json
-      #     calcit --emit-path out-page/ js
-      #     calcit --entry server js
-      #     git diff --quiet -- . ':!deps.cirru' ':!package.json' ':!yarn.lock'
+      - name: Check out released WS-EDN 0.3.23
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: mvc-works/ws-edn.calcit
+          ref: 0.3.23
+          path: .calcit/ws-edn-consumer
+          persist-credentials: false
+
+      - name: Check WS-EDN source against this Util
+        working-directory: .calcit/ws-edn-consumer
+        run: |
+          set -euo pipefail
+          # Source compatibility fixture, not the consumer's original npm graph.
+          # Reuse the producer's verified host pair; keep both entry targets.
+          cp "$GITHUB_WORKSPACE/deps.cirru" "$GITHUB_WORKSPACE/package.json" "$GITHUB_WORKSPACE/yarn.lock" .
+          ln -s "$GITHUB_WORKSPACE/node_modules" node_modules
+          mkdir -p .calcit/modules
+          ln -s "$GITHUB_WORKSPACE/.calcit/modules/js-ffi" .calcit/modules/js-ffi
+          ln -s "$GITHUB_WORKSPACE" .calcit/modules/cumulo-util.calcit
+          # Check canonical type notation in the isolated consumer fixture.
+          calcit edit format
+          git add -- calcit.cirru
+          calcit --check-only --ns ws-edn.client --ns ws-edn.schema --ns ws-edn.util --ns ws-edn.app.page --summary-only --format json
+          calcit --entry server --check-only --ns ws-edn.server --ns ws-edn.schema --ns ws-edn.util --ns ws-edn.app.server --summary-only --format json
+          calcit fix --workflow strict --verify --format json | jq -e 'if .data.workflow.status == "passed" and .diagnostics == [] then true else ., false end'
+          calcit test --tag unit --require-match --summary-only --format json
+          calcit --emit-path out-page/ js
+          calcit --entry server js
+          git diff --quiet -- . ':!deps.cirru' ':!package.json' ':!yarn.lock'
 
       - name: 保存已验证的构建
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
