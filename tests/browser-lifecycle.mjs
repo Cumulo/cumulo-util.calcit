@@ -12,10 +12,18 @@ Object.defineProperty(globalThis, "navigator", {
   value: { onLine: true },
 })
 globalThis.window = {
+  innerWidth: 1024,
+  innerHeight: 768,
+  devicePixelRatio: 1,
+  document: globalThis.document,
+  onbeforeunload: () => undefined,
+  matchMedia: () => ({ matches: false, addEventListener: () => undefined, removeEventListener: () => undefined }),
   addEventListener: (name, listener) => listeners.set(name, listener),
   removeEventListener: (name, listener) => {
     if (listeners.get(name) === listener) listeners.delete(name)
   },
+  postMessage: () => undefined,
+  open: () => null,
 }
 globalThis.setInterval = (callback, interval) => {
   const id = nextTimer++
