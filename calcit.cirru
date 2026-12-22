@@ -3,14 +3,10 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |cumulo-util
   :entries $ {}
-    :default $ {} (:description |) (:init-fn 'cumulo-util.client/main!) (:mode :js) (:reload-fn 'cumulo-util.client/reload!) (:target :browser)
-      :feature-policy $ {}
+    :default $ {} (:init-fn 'cumulo-util.client/main!) (:mode :js) (:reload-fn 'cumulo-util.client/reload!) (:target :browser)
       :modules $ [] |js-ffi/
-      :type-slots $ {}
-    :server $ {} (:description |) (:init-fn 'cumulo-util.app/main!) (:mode :js) (:reload-fn 'cumulo-util.app/reload!) (:target :node)
-      :feature-policy $ {}
+    :server $ {} (:init-fn 'cumulo-util.app/main!) (:mode :js) (:reload-fn 'cumulo-util.app/reload!) (:target :node)
       :modules $ [] |js-ffi/
-      :type-slots $ {}
   :files $ {}
     'cumulo-util.activity $ %{} 'FileEntry
       :defs $ {}
@@ -23,7 +19,6 @@
                 (:ok online) online
                 (:err _) true
               , true
-          :examples $ []
           :schema $ quote $ Fn (-> Bool) (:features :js-ffi)
         'page-visible? $ %{} 'CodeEntry
           :doc "|Returns whether the browser document is currently visible."
@@ -31,7 +26,6 @@
             match (browser/visibility-state)
               (:visible) true
               _ false
-          :examples $ []
           :schema $ quote $ Fn (-> Bool) (:features :js-ffi)
         'watch-browser-lifecycle! $ %{} 'CodeEntry
           :doc "|Reports visibility, online/offline, throttled page touch, and visible-page heartbeat signals. Returns cleanup for every listener and timer."
@@ -74,7 +68,6 @@
               callback $ if (page-visible?) :visible :hidden
               callback $ if (page-online?) :online :offline
               fn () (browser/remove-event-listener! |visibilitychange on-visibility) (browser/remove-event-listener! |online on-online) (browser/remove-event-listener! |offline on-offline) (browser/remove-event-listener! |focus on-focus) (browser/clear-interval! timer) (browser/clear-timeout! @*touch-timer) &unit
-          :examples $ []
           :schema $ quote $ Fn
             Fn Tag $ -> Unit
             Option Number
@@ -90,7 +83,6 @@
                   cb signal
                 , &unit
               js-nullish->option duration
-          :examples $ []
           :schema $ quote $ Fn
             Fn Tag $ -> Unit
             JsNullish Number
@@ -102,39 +94,34 @@
           :require $ js-ffi.browser :as browser
     'cumulo-util.app $ %{} 'FileEntry
       :defs $ {}
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! () (println |Started) (task!) (write-mildly! |a/a/a |a) &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! () (println |Reload) (task!)
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi)
-        'task! $ %{} 'CodeEntry (:doc |)
+        'task! $ %{} 'CodeEntry
           :code $ quote $ defn task! () (echo |Task...)
-          :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns cumulo-util.app
-          :require $ cumulo-util.file :refer $ write-mildly!
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns cumulo-util.app $ :require
+          cumulo-util.file :refer $ write-mildly!
     'cumulo-util.client $ %{} 'FileEntry
       :defs $ {}
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! ()
             watch-browser-lifecycle!
               fn (activity) (println |activity activity)
               , None
-          :examples $ []
           :schema $ quote $ Fn
             -> $ Fn $ -> Unit
             :features :io :js-ffi
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns cumulo-util.client
-          :require $ cumulo-util.activity :refer $ watch-page-activity! watch-browser-lifecycle!
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns cumulo-util.client $ :require
+          cumulo-util.activity :refer $ watch-page-activity! watch-browser-lifecycle!
     'cumulo-util.core $ %{} 'FileEntry
       :defs $ {}
         'on-page-touch $ %{} 'CodeEntry
@@ -145,7 +132,6 @@
                 when (= signal :touch) (listener)
                 , &unit
               , None
-          :examples $ []
           :schema $ quote $ Fn
             Fn $ -> Unit
             -> $ Fn $ -> Unit
@@ -160,7 +146,6 @@
                   when (page-visible?) (cb)
                   , &unit
                 , interval-ms
-          :examples $ []
           :schema $ quote $ Fn
             Fn $ -> Unit
             JsNullish Number
@@ -174,16 +159,14 @@
             js-ffi.browser :as browser
     'cumulo-util.file $ %{} 'FileEntry
       :defs $ {}
-        'backup-date-suffix $ %{} 'CodeEntry (:doc |)
+        'backup-date-suffix $ %{} 'CodeEntry
           :code $ quote $ defn backup-date-suffix () (raise |JS-only)
-          :examples $ []
           :ffi $ {} (:target :node)
             :js $ {} (:file |js-ffi-assets/backup-date-suffix.js)
               :modules $ {} $ :path |node:path
           :schema $ quote $ Fn (-> String) (:features :js-ffi)
-        'command-output $ %{} 'CodeEntry (:doc |)
+        'command-output $ %{} 'CodeEntry
           :code $ quote $ defn command-output (command) (raise |JS-only)
-          :examples $ []
           :ffi $ {} (:target :node)
             :js $ {} (:file |js-ffi-assets/command-output.js)
               :modules $ {} $ :cp |node:child_process
@@ -194,7 +177,6 @@
             decode-map-as
               path/join js/__dirname |backups $ backup-date-suffix
               , 'String
-          :examples $ []
           :schema $ quote $ Fn (-> String) (:features :js-ffi)
         'merge-local-edn! $ %{} 'CodeEntry
           :doc "|Merges a base map with Cirru EDN loaded from filepath when present; handler receives whether the file exists."
@@ -212,7 +194,6 @@
                       _ $ raise "|Expected Cirru EDN map in local file"
                   (:err msg) (raise msg)
                 , x0
-          :examples $ []
           :schema $ quote $ Fn (Map EdnValue EdnValue) String
             Option $ Fn Bool $ -> R
             -> $ Map EdnValue EdnValue
@@ -228,7 +209,6 @@
               if found?
                 merge x0 $ decode-text $ node/read-text! filepath
                 , x0
-          :examples $ []
           :schema $ quote $ Fn (Map K V) String
             Option $ Fn Bool $ -> R
             Fn String $ -> $ Map K V
@@ -239,7 +219,6 @@
           :doc "|Runs a shell command synchronously and prints the command and output."
           :code $ quote $ defn sh! (command) (println command)
             println $ command-output command
-          :examples $ []
           :schema $ quote $ Fn String (-> Unit) (:features :io :js-ffi)
         'write-mildly! $ %{} 'CodeEntry
           :doc "|Atomically replaces a UTF-8 text file only when its content changed, creating parent directories as needed."
@@ -260,7 +239,6 @@
                     fs/mkdirSync dir $ calcit.js/to-js-data $ {} (:recursive true)
                   do-write!
             , &unit
-          :examples $ []
           :schema $ quote $ Fn String String (-> Unit) (:features :io :js-ffi)
       :ns $ %{} 'NsEntry
         :doc "|Small Node.js filesystem and process helpers. Browser lifecycle helpers belong in cumulo-util.activity."
@@ -271,12 +249,10 @@
         'CoalescedPlan $ %{} 'CodeEntry
           :doc "|The next coalesced state and delay for one externally-owned timer."
           :code $ quote $ defstruct CoalescedPlan (:state cumulo-util.realtime/Coalescer) (:delay-ms Number)
-          :examples $ []
           :schema $ quote StructDef
         'Coalescer $ %{} 'CodeEntry
           :doc "||Immutable coalescing configuration with explicit pending-window state."
           :code $ quote $ defstruct Coalescer (:delay-ms Number) (:max-wait-ms Number) (:pending? Bool) (:first-request-ms Number) (:impls CoalescerOps)
-          :examples $ []
           :schema $ quote StructDef
         'CoalescerOps $ %{} 'CodeEntry
           :doc "|Method contract for deterministic single-flight dispatch coalescing state."
@@ -284,48 +260,39 @@
             .request $ Fn Self Number $ -> cumulo-util.realtime/CoalescedPlan
             .flush $ Fn Self $ -> cumulo-util.realtime/Coalescer
             .cancel $ Fn Self $ -> cumulo-util.realtime/Coalescer
-          :examples $ []
           :schema $ quote Trait
         'CoalescerOpsImpl $ %{} 'CodeEntry (:doc "|Coalescer method implementation.")
           :code $ quote $ defimpl Coalescer CoalescerOps (.request coalescer:request) (.flush coalescer:flush) (.cancel coalescer:cancel)
-          :examples $ []
           :schema $ quote Impl
         'HeartbeatLease $ %{} 'CodeEntry
           :doc "|Last-seen timestamp and absolute expiry deadline for a heartbeat lease."
           :code $ quote $ defstruct HeartbeatLease (:last-seen-ms Number) (:deadline-ms Number) (:impls HeartbeatLeaseOps)
-          :examples $ []
           :schema $ quote StructDef
         'HeartbeatLeaseOps $ %{} 'CodeEntry
           :doc "|Method contract for renewing and inspecting a transport-independent heartbeat lease."
           :code $ quote $ deftrait HeartbeatLeaseOps
             .renew $ Fn Self Number Number $ -> cumulo-util.realtime/HeartbeatLease
             .expired? $ Fn Self Number $ -> Bool
-          :examples $ []
           :schema $ quote Trait
         'HeartbeatLeaseOpsImpl $ %{} 'CodeEntry (:doc "|HeartbeatLease method implementation.")
           :code $ quote $ defimpl HeartbeatLease HeartbeatLeaseOps (.renew heartbeat-lease:renew) (.expired? heartbeat-lease:expired?)
-          :examples $ []
           :schema $ quote Impl
         'RetryBackoff $ %{} 'CodeEntry
           :doc "|Immutable exponential-backoff configuration and current attempt count."
           :code $ quote $ defstruct RetryBackoff (:base-delay-ms Number) (:max-delay-ms Number) (:jitter-ratio Number) (:attempt Number) (:impls RetryBackoffOps)
-          :examples $ []
           :schema $ quote StructDef
         'RetryBackoffOps $ %{} 'CodeEntry
           :doc "|Method contract for advancing or resetting immutable retry backoff state."
           :code $ quote $ deftrait RetryBackoffOps
             .next $ Fn Self Number $ -> cumulo-util.realtime/RetryStep
             .reset $ Fn Self $ -> cumulo-util.realtime/RetryBackoff
-          :examples $ []
           :schema $ quote Trait
         'RetryBackoffOpsImpl $ %{} 'CodeEntry (:doc "|RetryBackoff method implementation.")
           :code $ quote $ defimpl RetryBackoff RetryBackoffOps (.next retry-backoff:next) (.reset retry-backoff:reset)
-          :examples $ []
           :schema $ quote Impl
         'RetryStep $ %{} 'CodeEntry
           :doc "|One retry delay and the immutable state to use for the next retry."
           :code $ quote $ defstruct RetryStep (:delay-ms Number) (:next cumulo-util.realtime/RetryBackoff)
-          :examples $ []
           :schema $ quote StructDef
         'coalescer $ %{} 'CodeEntry
           :doc "|Create an idle coalescer. The caller owns actual timers and invokes request with its clock."
@@ -334,13 +301,11 @@
                 safe-delay $ if (> delay-ms 0) delay-ms 0
                 safe-max-wait $ if (> max-wait-ms safe-delay) max-wait-ms safe-delay
               Coalescer :delay-ms safe-delay :max-wait-ms safe-max-wait :pending? false :first-request-ms 0
-          :examples $ []
           :schema $ quote $ Fn Number Number (-> Coalescer)
           :tags $ #{} :scaffold
         'coalescer:cancel $ %{} 'CodeEntry
           :doc "||Clear explicit pending state after cancelling the externally-owned timer."
           :code $ quote $ defn coalescer:cancel (self) (coalescer:flush self)
-          :examples $ []
           :schema $ quote $ Fn Coalescer (-> Coalescer)
           :tags $ #{} :scaffold
         'coalescer:flush $ %{} 'CodeEntry
@@ -349,7 +314,6 @@
             let
                 cleared $ struct-with self $ :pending? false
               struct-with cleared $ :first-request-ms 0
-          :examples $ []
           :schema $ quote $ Fn Coalescer (-> Coalescer)
           :tags $ #{} :scaffold
         'coalescer:request $ %{} 'CodeEntry
@@ -376,7 +340,6 @@
                     :max-wait-ms self
                     :delay-ms self
                 CoalescedPlan :state next-state :delay-ms delay-ms
-          :examples $ []
           :schema $ quote $ Fn Coalescer Number (-> CoalescedPlan)
           :tags $ #{} :scaffold
         'heartbeat-lease $ %{} 'CodeEntry
@@ -385,14 +348,12 @@
             let
                 safe-timeout $ if (> timeout-ms 0) timeout-ms 0
               HeartbeatLease :last-seen-ms now-ms :deadline-ms $ + now-ms safe-timeout
-          :examples $ []
           :schema $ quote $ Fn Number Number (-> HeartbeatLease)
           :tags $ #{} :scaffold
         'heartbeat-lease:expired? $ %{} 'CodeEntry
           :doc "|Whether now-ms is at or beyond the heartbeat deadline."
           :code $ quote $ defn heartbeat-lease:expired? (self now-ms)
             >= now-ms $ :deadline-ms self
-          :examples $ []
           :schema $ quote $ Fn HeartbeatLease Number (-> Bool)
           :tags $ #{} :scaffold
         'heartbeat-lease:renew $ %{} 'CodeEntry
@@ -402,7 +363,6 @@
                 safe-timeout $ if (> timeout-ms 0) timeout-ms 0
                 touched $ struct-with self $ :last-seen-ms now-ms
               struct-with touched $ :deadline-ms $ + now-ms safe-timeout
-          :examples $ []
           :schema $ quote $ Fn HeartbeatLease Number Number (-> HeartbeatLease)
           :tags $ #{} :scaffold
         'retry-backoff $ %{} 'CodeEntry
@@ -413,7 +373,6 @@
                 safe-maximum $ if (> max-delay-ms safe-base) max-delay-ms safe-base
                 safe-jitter $ if (< jitter-ratio 0) 0 $ if (> jitter-ratio 1) 1 jitter-ratio
               RetryBackoff :base-delay-ms safe-base :max-delay-ms safe-maximum :jitter-ratio safe-jitter :attempt 0
-          :examples $ []
           :schema $ quote $ Fn Number Number Number (-> RetryBackoff)
           :tags $ #{} :scaffold
         'retry-backoff:next $ %{} 'CodeEntry
@@ -432,15 +391,13 @@
                 next-state $ struct-with self $ :attempt
                   + 1 $ :attempt self
               RetryStep :delay-ms delay-ms :next next-state
-          :examples $ []
           :schema $ quote $ Fn RetryBackoff Number (-> RetryStep)
           :tags $ #{} :scaffold
         'retry-backoff:reset $ %{} 'CodeEntry
           :doc "|Return the same retry configuration at attempt zero."
           :code $ quote $ defn retry-backoff:reset (self)
             struct-with self $ :attempt 0
-          :examples $ []
           :schema $ quote $ Fn RetryBackoff (-> RetryBackoff)
           :tags $ #{} :scaffold
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns cumulo-util.realtime
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns cumulo-util.realtime
